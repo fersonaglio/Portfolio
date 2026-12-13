@@ -30,6 +30,7 @@ a { color: inherit; }
 ::selection { color: var(--ink); background: #cde1ce; }
 
 .site-header { position: sticky; top: 0; z-index: 30; background: rgb(248 248 244 / 92%); border-bottom: 1px solid rgb(223 229 222 / 75%); backdrop-filter: blur(18px); }
+.scroll-progress { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px; background: #568b67; transform-origin: left center; pointer-events: none; }
 .nav-shell, .content-shell, .hero-shell, .hero-bottomline { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .nav-shell { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 650; letter-spacing: -0.035em; white-space: nowrap; }
@@ -110,6 +111,7 @@ a { color: inherit; }
 .timeline-line { position: absolute; top: 16px; bottom: 2px; left: 4px; width: 1px; background: var(--line); }
 .timeline-role { margin: 0; color: var(--ink); font-size: 13px; font-weight: 650; }
 .timeline-company { margin: 4px 0 6px; color: var(--green); font-size: 11px; font-weight: 600; }
+.timeline-period { margin: -2px 0 6px; color: var(--muted); font-size: 10px; }
 .timeline-detail { max-width: 500px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
 .education-row { display: flex; align-items: center; gap: 12px; margin-inline: -30px; padding: 18px 30px; border-top: 1px solid var(--line); color: var(--green); }
 .education-row div { display: flex; flex-direction: column; gap: 3px; }
@@ -119,6 +121,8 @@ a { color: inherit; }
 .skills-section { background: #fff; }
 .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
 .skill-card { min-height: 240px; padding: 22px 20px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .2s ease, transform .2s ease; }
+.skill-reveal { height: 100%; }
+.skill-reveal .skill-card { height: 100%; }
 .skill-card:hover { border-color: #b8c9b9; transform: translateY(-2px); }
 .skill-icon { width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 9px; color: var(--green); background: var(--green-pale); }
 .skill-card h3 { margin: 0 0 6px; color: var(--ink); font-size: 14px; letter-spacing: -.02em; }

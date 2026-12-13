@@ -1,20 +1,20 @@
 # Fernando Sonaglio — Portfolio
 
-Personal portfolio for my work in application and database support, plus selected software projects.
+Personal portfolio focused on full-stack engineering, backend-heavy product work and production data systems.
 
 ## Focus
 
-- ERP application support and incident investigation
-- SQL, PostgreSQL, Firebird and data validation
-- Hands-on projects with React, Node.js, Next.js and Sanity CMS
+- Frontend products with React, TypeScript and Next.js
+- Backend APIs and integrations with Node.js and Express
+- PostgreSQL, offline-first sync, security and production ERP data
 
 ## Selected projects
 
-- **TailCash** — personal finance application with an Express API and PostgreSQL.
-- **Glimpse** — photo-sharing application with PostgreSQL migrations and real-time events.
-- **IASD Esplanada portal** — volunteer community website with Sanity CMS and request forms.
+- **TailCash** — offline-first personal finance app with secure PostgreSQL data flows.
+- **Glimpse** — real-time photo platform with vector search and direct object-storage uploads.
+- **IASD Esplanada portal** — volunteer community website with a headless CMS and request forms.
 
-Project descriptions and screenshots are maintained in `src/sections/Projects.tsx` and `public/projects/`. `SCREENSHOT_ASSETS_NEEDED.md` lists the captured screens.
+Project descriptions and screenshots are maintained in `src/sections/Projects.tsx` and `public/projects/`. The full-stack CV is available at `public/CV.pdf`.
 
 ## Development
 

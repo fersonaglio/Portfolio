@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Camera, Church, ImagePlus } from 'lucide-react';
+import ScrollReveal from '../components/ScrollReveal';
 
 type Project = {
   number: string;
@@ -17,10 +19,10 @@ const projects: Project[] = [
   {
     number: '01',
     title: 'TailCash',
-    category: 'Personal finance · Full-stack',
-    summary: 'A personal finance app with an Express API, PostgreSQL and incremental data sync.',
-    contribution: 'Built the application and data flows, including offline-first sync and safeguards for sensitive fields.',
-    technologies: ['PostgreSQL', 'Express', 'React', 'SQL'],
+    category: 'Personal product · Full-stack SaaS',
+    summary: 'An offline-first finance app with React, Express, PostgreSQL and incremental sync.',
+    contribution: 'Built local-first data flows, database-level encryption and row-level access controls.',
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'WatermelonDB', 'RLS'],
     screenshotFile: 'public/projects/tailcash.webp',
     href: 'https://tailcash.com.br',
     icon: Camera,
@@ -28,19 +30,19 @@ const projects: Project[] = [
   {
     number: '02',
     title: 'Glimpse',
-    category: 'Personal project · Photo sharing',
-    summary: 'A photo-sharing application with PostgreSQL migrations, Express routes and real-time events.',
-    contribution: 'Built application routes and data changes that support sharing photos and keeping the experience in sync.',
-    technologies: ['PostgreSQL', 'Express', 'Migrations', 'Events'],
+    category: 'Personal product · Real-time photo sharing',
+    summary: 'A photo platform with Next.js, PostgreSQL vector search, Cloudflare R2 and live updates.',
+    contribution: 'Built direct-to-storage uploads, image processing and searchable event galleries.',
+    technologies: ['Next.js', 'PostgreSQL', 'pgvector', 'Cloudflare R2', 'SSE'],
     screenshotFile: 'public/projects/glimpse.webp',
     icon: Camera,
   },
   {
     number: '03',
     title: 'IASD Esplanada portal',
-    category: 'Volunteer project · Community website',
-    summary: 'A church website with a content-management system, community information and request forms.',
-    contribution: 'Built a public-facing site and content workflows so the team can update services, events and notices.',
+    category: 'Volunteer project · Full-stack web',
+    summary: 'A community portal with a headless CMS, event information and visitor request flows.',
+    contribution: 'Built the public Next.js site and Sanity content workflows for the community team.',
     technologies: ['Next.js', 'Sanity CMS', 'TypeScript', 'Forms'],
     screenshotFile: 'public/projects/iasd-esplanada.webp',
     href: 'https://iasdesplanada.com.br',
@@ -48,15 +50,19 @@ const projects: Project[] = [
   },
 ];
 
-const ProjectPreview = ({ title, file, icon: Icon }: Pick<Project, 'title' | 'screenshotFile' | 'icon'>) => {
+const ProjectPreview = ({ title, screenshotFile: file, icon: Icon }: Pick<Project, 'title' | 'screenshotFile' | 'icon'>) => {
   const [imageAvailable, setImageAvailable] = useState(true);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: previewRef, offset: ['start end', 'end start'] });
+  const imageY = useTransform(scrollYProgress, [0, 1], [24, -24]);
   const imagePath = `/${file.replace(/^public\//, '')}`;
 
   return (
-    <div className="project-preview">
+    <div className="project-preview" ref={previewRef}>
       <div className="preview-window-bar" aria-hidden="true"><i /><i /><i /><span>{title}</span></div>
       {imageAvailable ? (
-        <img className="project-screenshot" src={imagePath} alt={`${title} interface`} onError={() => setImageAvailable(false)} />
+        <motion.img className="project-screenshot" style={{ y: reduceMotion ? 0 : imageY, scale: 1.08 }} src={imagePath} alt={`${title} interface`} onError={() => setImageAvailable(false)} />
       ) : (
         <div className="preview-empty" role="img" aria-label={`Add a genuine screenshot of ${title} at ${file}`}>
           <span className="preview-icon"><Icon size={20} /></span>
@@ -69,23 +75,25 @@ const ProjectPreview = ({ title, file, icon: Icon }: Pick<Project, 'title' | 'sc
   );
 };
 
-const Projects = () => (
+const Projects = () => {
+  const reduceMotion = useReducedMotion();
+  return (
   <section id="projects" className="section projects-section">
     <div className="content-shell">
-      <div className="section-heading">
+      <ScrollReveal className="section-heading">
         <div>
-          <p className="eyebrow section-eyebrow">Selected work <span>·</span> 2024—2026</p>
-          <h2>Projects with a purpose.</h2>
+          <p className="eyebrow section-eyebrow">Selected work <span>·</span> Full-stack</p>
+          <h2>Products built across the stack.</h2>
         </div>
-        <p className="section-intro">A small selection that shows how I work with applications, data and the people who use them.</p>
-      </div>
+        <p className="section-intro">Interfaces, APIs and data systems designed as one product, from the first screen to the underlying workflows.</p>
+      </ScrollReveal>
 
       <div className="project-list">
-        {projects.map((project) => {
+        {projects.map((project, index) => {
           const Icon = project.icon;
           return (
-            <article className="project-card" key={project.number}>
-              <ProjectPreview title={project.title} file={project.screenshotFile} icon={project.icon} />
+            <motion.article className="project-card" key={project.number} initial={reduceMotion ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.14 }} transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : index * 0.1, ease: [0.22, 1, 0.36, 1] }}>
+              <ProjectPreview title={project.title} screenshotFile={project.screenshotFile} icon={project.icon} />
               <div className="project-content">
                 <div className="project-meta"><span>{project.number}</span><span>{project.category}</span></div>
                 <div className="project-title-row"><h3>{project.title}</h3><Icon size={19} aria-hidden="true" /></div>
@@ -100,12 +108,13 @@ const Projects = () => (
                   </a>
                 )}
               </div>
-            </article>
+            </motion.article>
           );
         })}
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default Projects;
