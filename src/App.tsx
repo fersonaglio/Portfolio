@@ -6,6 +6,8 @@ import Skills from './sections/Skills';
 import About from './sections/About';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
+import ScrollProgress from './components/ScrollProgress';
+import DataFlowTrail from './components/DataFlowTrail';
 function App() {
   const [activeSection, setActiveSection] = useState('home');
 
@@ -34,6 +36,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-background text-foreground dark transition-colors duration-300 overflow-x-hidden">
+      <ScrollProgress />
+      <DataFlowTrail />
       <Header activeSection={activeSection} />
       <main>
         <Hero />
