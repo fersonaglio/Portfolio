@@ -14,7 +14,7 @@ Personal portfolio for my work in application and database support, plus selecte
 - **Glimpse** — photo-sharing application with PostgreSQL migrations and real-time events.
 - **IASD Esplanada portal** — volunteer community website with Sanity CMS and request forms.
 
-Project descriptions and screenshots are maintained in `src/sections/Projects.tsx`. See `SCREENSHOT_ASSETS_NEEDED.md` for the requested capture files.
+Project descriptions and screenshots are maintained in `src/sections/Projects.tsx` and `public/projects/`. `SCREENSHOT_ASSETS_NEEDED.md` lists the captured screens.
 
 ## Development
 
