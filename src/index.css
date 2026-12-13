@@ -31,7 +31,7 @@ a { color: inherit; }
 
 .site-header { position: sticky; top: 0; z-index: 30; background: rgb(248 248 244 / 92%); border-bottom: 1px solid rgb(223 229 222 / 75%); backdrop-filter: blur(18px); }
 .scroll-progress { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px; background: #568b67; transform-origin: left center; pointer-events: none; }
-.data-flow-trail { position: fixed; z-index: 4; top: 0; right: clamp(16px, 2.5vw, 36px); width: 130px; height: 100vh; opacity: .9; pointer-events: none; }
+.data-flow-trail { position: fixed; z-index: 4; top: 0; right: 0; width: 28px; height: 100vh; opacity: .9; pointer-events: none; }
 .data-flow-trail svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .data-flow-track, .data-flow-active { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .data-flow-track { stroke: #cbd9cc; stroke-width: 1.7; }
