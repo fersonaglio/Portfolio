@@ -11,7 +11,7 @@ Personal portfolio for my work in application and database support, plus selecte
 ## Selected projects
 
 - **TailCash** — personal finance application with an Express API and PostgreSQL.
-- **CV Sniper** — CV editing and job-description tailoring tool.
+- **Glimpse** — photo-sharing application with PostgreSQL migrations and real-time events.
 - **IASD Esplanada portal** — volunteer community website with Sanity CMS and request forms.
 
 Project descriptions and screenshots are maintained in `src/sections/Projects.tsx`. See `SCREENSHOT_ASSETS_NEEDED.md` for the requested capture files.

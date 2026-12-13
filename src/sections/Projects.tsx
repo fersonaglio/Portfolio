@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Camera, Church, FileUser, ImagePlus } from 'lucide-react';
+import { ArrowUpRight, Camera, Church, ImagePlus } from 'lucide-react';
 
 type Project = {
   number: string;
@@ -27,13 +27,13 @@ const projects: Project[] = [
   },
   {
     number: '02',
-    title: 'CV Sniper',
-    category: 'Personal tool · Next.js',
-    summary: 'A CV editor that helps tailor a résumé to a job description and export a clean PDF.',
-    contribution: 'Built the editor, job-fit analysis flow and document export around a structured professional profile.',
-    technologies: ['Next.js', 'TypeScript', 'React', 'PDF export'],
-    screenshotFile: 'public/projects/cv-sniper.webp',
-    icon: FileUser,
+    title: 'Glimpse',
+    category: 'Personal project · Photo sharing',
+    summary: 'A photo-sharing application with PostgreSQL migrations, Express routes and real-time events.',
+    contribution: 'Built application routes and data changes that support sharing photos and keeping the experience in sync.',
+    technologies: ['PostgreSQL', 'Express', 'Migrations', 'Events'],
+    screenshotFile: 'public/projects/glimpse.webp',
+    icon: Camera,
   },
   {
     number: '03',
