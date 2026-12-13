@@ -31,6 +31,16 @@ a { color: inherit; }
 
 .site-header { position: sticky; top: 0; z-index: 30; background: rgb(248 248 244 / 92%); border-bottom: 1px solid rgb(223 229 222 / 75%); backdrop-filter: blur(18px); }
 .scroll-progress { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px; background: #568b67; transform-origin: left center; pointer-events: none; }
+.data-flow-trail { position: fixed; z-index: 4; top: 0; right: clamp(16px, 2.5vw, 36px); width: 130px; height: 100vh; opacity: .9; pointer-events: none; }
+.data-flow-trail svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.data-flow-track, .data-flow-active { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.data-flow-track { stroke: #cbd9cc; stroke-width: 1.7; }
+.data-flow-active { stroke: #568b67; stroke-width: 2.6; }
+.data-flow-node { fill: #f8f8f4; stroke: #91aa95; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.data-flow-tag rect { fill: #f8f8f4; stroke: #cfddcf; stroke-width: .8; vector-effect: non-scaling-stroke; }
+.data-flow-tag text { fill: #42674a; font: 700 8px Inter, sans-serif; letter-spacing: .08em; }
+.data-flow-orbit { fill: #568b67; fill-opacity: .2; stroke: #568b67; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.data-flow-packet { fill: #286447; filter: drop-shadow(0 0 5px #286447aa); }
 .nav-shell, .content-shell, .hero-shell, .hero-bottomline { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .nav-shell { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 650; letter-spacing: -0.035em; white-space: nowrap; }
@@ -149,6 +159,7 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid #6ea47d; outline-offset: 3px; }
 
 @media (max-width: 860px) {
+  .data-flow-trail { display: none; }
   .hero-shell { grid-template-columns: 1fr; gap: 35px; padding-block: 90px 110px; }
   .hero-note { width: min(100%, 420px); justify-self: start; display: grid; grid-template-columns: 100px 1fr; gap: 3px 16px; }
   .hero-note-rule { display: none; }
