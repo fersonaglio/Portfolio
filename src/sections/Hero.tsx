@@ -22,7 +22,7 @@ const Hero = () => {
               Contact <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <div className="hero-location"><MapPin size={15} aria-hidden="true" /> Chapecó, Brazil · Open to relocation</div>
+          <div className="hero-location"><MapPin size={15} aria-hidden="true" /> Chapecó, Brazil · Open to relocation across Europe</div>
         </motion.div>
 
         <motion.aside className="hero-note" aria-label="Personal project stack and professional experience" initial={reduceMotion ? false : { opacity: 0, y: 18, rotate: 1.5 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: reduceMotion ? 0 : 0.72, delay: reduceMotion ? 0 : 0.14, ease: [0.22, 1, 0.36, 1] }}>

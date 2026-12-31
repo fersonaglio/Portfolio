@@ -4,7 +4,7 @@ Career direction toward backend software and internal tools, supported by profes
 
 [View the portfolio](https://fernandos-dev.netlify.app) · [Connect on LinkedIn](https://www.linkedin.com/in/fernandosonaglio/)
 
-Based in Chapecó, Brazil · Open to relocation
+Based in Chapecó, Brazil · Open to relocation across Europe
 
 ## Selected projects
 
