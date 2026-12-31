@@ -37,3 +37,4 @@ temp/
 *.pem
 *.key
 secrets/
+/public/CV.pdf

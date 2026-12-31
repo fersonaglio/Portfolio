@@ -7,7 +7,7 @@ const Contact = () => (
       <ScrollReveal>
         <p className="eyebrow">Get in touch</p>
         <h2>Let’s talk about the problem you’re solving.</h2>
-        <p className="contact-copy">For full-stack engineering, backend and database work, or a relevant opportunity, you can reach me here.</p>
+        <p className="contact-copy">For backend software and internal tools opportunities, you can reach me here.</p>
       </ScrollReveal>
       <ScrollReveal className="contact-links" direction="right" delay={0.12}>
         <a className="contact-link contact-email" href="mailto:sonaglio3@gmail.com"><Mail size={18} /> Email me <ArrowUpRight size={16} /></a>

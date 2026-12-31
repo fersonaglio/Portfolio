@@ -1,55 +1,48 @@
-# Fernando Sonaglio — Full-Stack Software Engineer
+# Fernando Sonaglio — Software Portfolio
 
-I build web products across React interfaces, Node.js APIs and PostgreSQL data systems. My product work is grounded in hands-on experience supporting business-critical ERP applications and investigating production data issues.
+Career direction toward backend software and internal tools, supported by professional experience investigating ERP applications and data with SQL, logs and structured checks. Personal project work is described separately from employment.
 
-[View my portfolio](https://fernandos-dev.netlify.app) · [Download my full-stack CV](https://fernandos-dev.netlify.app/CV.pdf) · [Connect on LinkedIn](https://www.linkedin.com/in/fernandosonaglio/)
+[View the portfolio](https://fernandos-dev.netlify.app) · [Connect on LinkedIn](https://www.linkedin.com/in/fernandosonaglio/)
+
+Based in Chapecó, Brazil · Open to relocation
 
 ## Selected projects
 
-### TailCash — offline-first finance app
+### TailCash — personal finance project
 
-<img src="public/projects/tailcash.webp" alt="TailCash finance app interface" width="720" />
+Co-created application using a React interface, Express API and PostgreSQL. The project includes incremental pull/push synchronization, encrypted fields and a Stripe webhook with signature validation.
 
-Personal finance product built with React, Express and PostgreSQL. I worked on local-first data flows, incremental sync, database encryption and row-level access controls.
-
-**Stack:** React · Node.js · PostgreSQL · WatermelonDB · Row-level security
+**Project stack:** React · Node.js · Express · PostgreSQL · Stripe webhooks
 
 [Visit TailCash](https://tailcash.com.br)
 
-### Glimpse — real-time photo sharing
+### Glimpse — personal event-photo project
 
-<img src="public/projects/glimpse.webp" alt="Glimpse photo-sharing interface" width="720" />
+Application with Express routes, PostgreSQL migrations and real-time event updates.
 
-Photo platform with searchable event galleries, direct-to-storage uploads, image processing and live updates.
+**Project stack:** Node.js · Express · PostgreSQL
 
-**Stack:** Next.js · PostgreSQL · pgvector · Cloudflare R2 · Server-sent events
+### IASD Esplanada — volunteer community portal
 
-### IASD Esplanada — community portal
+Community website using Next.js and Sanity for event information and request routes.
 
-<img src="public/projects/iasd-esplanada.webp" alt="IASD Esplanada community portal interface" width="720" />
-
-Volunteer web project with event information and visitor request flows. I built the public site and content workflows for the community team.
-
-**Stack:** Next.js · TypeScript · Sanity CMS · Forms
+**Project stack:** Next.js · Sanity · API routes
 
 [Visit the portal](https://iasdesplanada.com.br)
 
-## Technical focus
+## Professional experience
 
-- **Frontend:** React, TypeScript, Next.js, responsive interfaces
-- **Backend:** Node.js, Express, REST APIs, real-time updates
-- **Data:** PostgreSQL, SQL Server, Firebird, migrations and data integrity
-- **Production systems:** ERP support, integrations, incident investigation and technical documentation
+At Questor Sistemas, I investigate ERP application and data issues using SQL, logs and structured checks. I validate updates and migrations, prepare reports and document technical findings. My work involves application environments with PostgreSQL and Firebird.
 
-The portfolio also includes scroll-linked project reveals, screenshot parallax and a data-flow animation. Motion responds to the visitor’s reduced-motion preference.
+## Local development
 
-## Run locally
-
-```bash
+```sh
 npm install
 npm run dev
+npm run build
+npm run preview
 ```
 
-Create a production build with `npm run build`.
+Run npm run lint for ESLint checks. The production build is written to dist/.
 
-**Built with:** React · TypeScript · Vite · Tailwind CSS · Framer Motion
+Project content is maintained in src/sections/Projects.tsx, experience in src/sections/About.tsx, skills in src/sections/Skills.tsx, and page metadata in index.html. Motion effects respect the visitor’s reduced-motion preference.

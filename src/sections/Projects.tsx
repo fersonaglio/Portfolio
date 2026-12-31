@@ -19,10 +19,10 @@ const projects: Project[] = [
   {
     number: '01',
     title: 'TailCash',
-    category: 'Personal product · Full-stack SaaS',
-    summary: 'An offline-first finance app with React, Express, PostgreSQL and incremental sync.',
-    contribution: 'Built local-first data flows, database-level encryption and row-level access controls.',
-    technologies: ['React', 'Node.js', 'PostgreSQL', 'WatermelonDB', 'RLS'],
+    category: 'Personal project · Finance application',
+    summary: 'A co-created finance application with a React interface, Express API and PostgreSQL data.',
+    contribution: 'Worked on incremental pull/push sync and implemented Stripe webhook signature validation for subscription events.',
+    technologies: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Stripe webhooks'],
     screenshotFile: 'public/projects/tailcash.webp',
     href: 'https://tailcash.com.br',
     icon: Camera,
@@ -30,20 +30,20 @@ const projects: Project[] = [
   {
     number: '02',
     title: 'Glimpse',
-    category: 'Personal product · Real-time photo sharing',
-    summary: 'A photo platform with Next.js, PostgreSQL vector search, Cloudflare R2 and live updates.',
-    contribution: 'Built direct-to-storage uploads, image processing and searchable event galleries.',
-    technologies: ['Next.js', 'PostgreSQL', 'pgvector', 'Cloudflare R2', 'SSE'],
+    category: 'Personal project · Event photos',
+    summary: 'An event-photo application with Express routes, PostgreSQL migrations and real-time updates.',
+    contribution: 'Technical focus: API routes, database migrations and live event updates.',
+    technologies: ['Node.js', 'Express', 'PostgreSQL', 'Real-time events'],
     screenshotFile: 'public/projects/glimpse.webp',
     icon: Camera,
   },
   {
     number: '03',
     title: 'IASD Esplanada portal',
-    category: 'Volunteer project · Full-stack web',
-    summary: 'A community portal with a headless CMS, event information and visitor request flows.',
-    contribution: 'Built the public Next.js site and Sanity content workflows for the community team.',
-    technologies: ['Next.js', 'Sanity CMS', 'TypeScript', 'Forms'],
+    category: 'Volunteer project · Community portal',
+    summary: 'A community website using Next.js and Sanity for event information and request routes.',
+    contribution: 'Project work includes public pages, community requests and content workflows.',
+    technologies: ['Next.js', 'Sanity', 'API routes'],
     screenshotFile: 'public/projects/iasd-esplanada.webp',
     href: 'https://iasdesplanada.com.br',
     icon: Church,
@@ -82,10 +82,10 @@ const Projects = () => {
     <div className="content-shell">
       <ScrollReveal className="section-heading">
         <div>
-          <p className="eyebrow section-eyebrow">Selected work <span>·</span> Full-stack</p>
-          <h2>Products built across the stack.</h2>
+          <p className="eyebrow section-eyebrow">Selected software projects</p>
+          <h2>Projects across application, API and data layers.</h2>
         </div>
-        <p className="section-intro">Interfaces, APIs and data systems designed as one product, from the first screen to the underlying workflows.</p>
+        <p className="section-intro">Personal projects and a volunteer portal show practical work with APIs, application data and community workflows.</p>
       </ScrollReveal>
 
       <div className="project-list">

@@ -1,29 +1,23 @@
-import { Database, FileCheck2, LifeBuoy, Workflow } from 'lucide-react';
+import { Database, FileCheck2, Workflow } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 
 const groups = [
   {
-    title: 'Frontend engineering',
-    description: 'Product interfaces that stay fast and usable.',
-    items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Framer Motion'],
-    icon: Workflow,
-  },
-  {
-    title: 'Backend and APIs',
-    description: 'Services and integrations behind the product.',
-    items: ['Node.js', 'Express', 'REST APIs', 'WebSockets', 'SSE'],
-    icon: LifeBuoy,
-  },
-  {
-    title: 'Databases and security',
-    description: 'Data design, integrity and safer access.',
-    items: ['PostgreSQL', 'SQL Server', 'Firebird', 'RLS', 'pgcrypto'],
+    title: 'Professional experience',
+    description: 'ERP applications, data investigation and technical documentation.',
+    items: ['SQL and structured queries', 'PostgreSQL and Firebird application environments', 'ERP diagnostics', 'Logs and technical reports', 'Data validation', 'Update and migration checks'],
     icon: Database,
   },
   {
-    title: 'Delivery and operations',
-    description: 'Building, shipping and supporting real systems.',
-    items: ['Docker', 'GitHub Actions', 'CI/CD', 'Linux', 'ERP integrations'],
+    title: 'Personal software projects',
+    description: 'Hands-on development, kept distinct from professional experience.',
+    items: ['Node.js and Express', 'JavaScript and TypeScript', 'React', 'PostgreSQL', 'REST API routes', 'Incremental data sync', 'Stripe webhook signature validation', 'Real-time updates'],
+    icon: Workflow,
+  },
+  {
+    title: 'Development practices',
+    description: 'Methods used in personal projects and application investigations.',
+    items: ['SQL joins, aggregates, subqueries, CTEs and window functions', 'Git and version control', 'PostgreSQL migrations', 'Data integrity checks', 'Logs and debugging', 'Technical documentation'],
     icon: FileCheck2,
   },
 ];
@@ -33,10 +27,10 @@ const Skills = () => (
     <div className="content-shell">
       <ScrollReveal className="section-heading">
         <div>
-          <p className="eyebrow section-eyebrow">How I work</p>
-          <h2>Frontend, backend and the data in between.</h2>
+          <p className="eyebrow section-eyebrow">Technical focus</p>
+          <h2>Backend software, backed by data experience.</h2>
         </div>
-        <p className="section-intro">A backend-heavy full-stack toolkit shaped by hands-on product development and production data work.</p>
+        <p className="section-intro">Professional ERP and SQL work sits alongside hands-on backend practice in personal software projects.</p>
       </ScrollReveal>
       <div className="skills-grid">
         {groups.map(({ title, description, items, icon: Icon }, index) => (

@@ -1,24 +1,36 @@
-import { ArrowUpRight, BriefcaseBusiness, GraduationCap } from 'lucide-react';
+import { BriefcaseBusiness, GraduationCap } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 
 const experience = [
   {
-    role: 'Software & Database Engineer',
+    role: 'Application / Database Support',
     company: 'Questor Sistemas',
     period: 'Oct 2025 — Present',
-    detail: 'Working with enterprise ERP data, SQL reporting, integrations, database changes and technical investigations.',
+    detail: 'Investigate ERP application and data issues with SQL, logs and structured checks; validate updates and migrations, prepare reports and document findings.',
   },
   {
-    role: 'Frontend / Web Developer',
-    company: 'FDG Code',
+    role: 'Database Support Analyst',
+    company: 'Questor Sistemas',
+    period: 'May 2025 — Sep 2025',
+    detail: 'Worked in database-focused ERP support and investigation within application environments involving PostgreSQL and Firebird.',
+  },
+  {
+    role: 'Application Support Analyst',
+    company: 'Questor Sistemas',
+    period: 'Dec 2024 — May 2025',
+    detail: 'Supported ERP applications and investigated application issues using structured diagnostic steps.',
+  },
+  {
+    role: 'Computer Maintenance Technician',
+    company: 'AGP Tecnologia e Informação',
     period: 'Nov 2024 — Dec 2024',
-    detail: 'Built responsive client websites from initial briefing through implementation, hosting and domain setup.',
+    detail: 'Maintained computers, networks and servers, including structured cabling and network-point identification.',
   },
   {
     role: 'Computer Support Analyst',
     company: 'UCEFF',
     period: 'Apr 2022 — May 2024',
-    detail: 'Supported institutional users across software, hardware, networks and workstation environments.',
+    detail: 'Supported software, hardware, network connectivity and workstations; documented recurring solutions and supported student-record processes.',
   },
 ];
 
@@ -28,24 +40,23 @@ const About = () => (
       <ScrollReveal className="section-heading">
         <div>
           <p className="eyebrow section-eyebrow">A little about me</p>
-          <h2>Product engineering, grounded in data.</h2>
+          <h2>From ERP data work to backend software.</h2>
         </div>
-        <p className="section-intro">My database and ERP work informs how I design reliable application features, APIs and data flows.</p>
+          <p className="section-intro">Professional ERP and data work is separate from the personal software projects I use to build backend experience.</p>
       </ScrollReveal>
 
       <div className="about-grid">
         <ScrollReveal className="about-story" direction="left">
-          <p>I build across the stack: React and Next.js interfaces, Node.js services and PostgreSQL data models. TailCash and Glimpse let me work through real product concerns such as offline sync, authentication, secure data access, uploads and live updates.</p>
-          <p>At Questor Sistemas, I work close to production ERP data and integrations, using SQL and structured diagnostics to understand how changes affect business workflows. That experience keeps my product work grounded in reliability and data integrity.</p>
-          <a className="text-link" href="/CV.pdf" target="_blank" rel="noreferrer">Download my full-stack CV <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <p>My career direction is backend software and internal tools. Personal projects provide hands-on practice with Node.js, TypeScript, React, PostgreSQL, APIs, data sync and real-time updates.</p>
+          <p>At Questor Sistemas, I investigate ERP application and data issues using SQL, logs and structured checks. I validate updates and migrations, prepare reports and document technical findings. My work involves application environments with PostgreSQL and Firebird.</p>
         </ScrollReveal>
 
         <ScrollReveal className="experience-panel" direction="right">
           <div className="panel-title"><BriefcaseBusiness size={17} aria-hidden="true" /><h3>Experience</h3></div>
           <div className="timeline">
             {experience.map((item, index) => (
-              <ScrollReveal key={item.company} delay={index * 0.08}>
-              <article className="timeline-item" key={item.company}>
+              <ScrollReveal key={`${item.company}-${item.period}`} delay={index * 0.08}>
+              <article className="timeline-item">
                 <span className="timeline-dot" aria-hidden="true" />
                 <p className="timeline-role">{item.role}</p>
                 <p className="timeline-company">{item.company}</p>
